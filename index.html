@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday Maharani!</title>
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #fceabb, #f8b500);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #5a2a00;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    margin: 0;
+    text-shadow: 2px 2px 8px #d17f00;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 10px 0 30px 0;
+    letter-spacing: 2px;
+  }
+
+  .cake {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    background: #ffb347;
+    border-radius: 20px 20px 10px 10px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+  }
+
+  .cake-layer {
+    position: absolute;
+    width: 180px;
+    height: 50px;
+    background: #fff0f5;
+    border-radius: 15px;
+    left: 10px;
+    box-shadow: inset 0 0 10px #f8b5d4;
+  }
+
+  .layer1 { top: 30px; }
+  .layer2 { top: 90px; }
+  .layer3 { top: 150px; }
+
+  .candle {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background: #ff4d6d;
+    border-radius: 3px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px #ff4d6d;
+  }
+
+  .flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 20px;
+    background: radial-gradient(circle at 50% 50%, #ffec99 40%, #ff4d6d 90%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: drop-shadow(0 0 3px #ffec99);
+    animation: flicker 1.5s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+  }
+
+  .message {
+    margin-top: 40px;
+    font-size: 1.5rem;
+    max-width: 400px;
+    text-align: center;
+    line-height: 1.4;
+    color: #7a3e00;
+  }
+
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #ff4d6d;
+    opacity: 0.8;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Play Button */
+  #playBtn {
+    margin-top: 30px;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+  }
+
+  #playBtn:hover {
+    background: #d63c58;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday Maharani!</h1>
+<h2>May your day be as royal as you are</h2>
+
+<div class="cake" id="cake">
+  <div class="cake-layer layer1"></div>
+  <div class="cake-layer layer2"></div>
+  <div class="cake-layer layer3"></div>
+  <div class="candle">
+    <div class="flame"></div>
+  </div>
+</div>
+
+<div class="message" id="message">
+  Wishing you a day filled with love, laughter, and endless joy. <br />
+</div>
+
+<!-- Play Music Button -->
+<button id="playBtn">▶ Play Birthday Song</button>
+
+<!-- Background Music -->
+<audio id="bg-music" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+  // GSAP animation for cake layers
+  gsap.from(".cake-layer", {
+    y: 100,
+    opacity: 0,
+    stagger: 0.3,
+    duration: 1,
+    ease: "bounce.out"
+  });
+
+  // Candle flicker animation with GSAP
+  gsap.to(".flame", {
+    scale: 1.2,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+    duration: 0.8
+  });
+
+  // Animate the main heading
+  gsap.from("h1", {
+    scale: 0,
+    duration: 1,
+    ease: "elastic.out(1, 0.5)"
+  });
+
+  // Animate the subheading
+  gsap.from("h2", {
+    opacity: 0,
+    y: 20,
+    delay: 1,
+    duration: 1
+  });
+
+  // Animate the message
+  gsap.from("#message", {
+    opacity: 0,
+    y: 20,
+    delay: 2,
+    duration: 1
+  });
+
+  // Confetti effect
+  function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+    confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+    confetti.style.width = confetti.style.height = 5 + Math.random() * 10 + 'px';
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+      confetti.remove();
+    }, 5000);
+  }
+
+  setInterval(createConfetti, 200);
+
+  // Play Music button functionality
+  const playBtn = document.getElementById("playBtn");
+  const music = document.getElementById("bg-music");
+
+  playBtn.addEventListener("click", () => {
+    if (music.paused) {
+      music.play();
+      playBtn.textContent = "⏸ Pause Song";
+    } else {
+      music.pause();
+      playBtn.textContent = "▶ Play Birthday Song";
+    }
+  });
+</script>
+
+</body>
+</html>
